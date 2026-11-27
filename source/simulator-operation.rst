@@ -30,7 +30,7 @@
 
 左上の **Ros2 IP** は、シミュレータが接続する ROS-TCP-Endpoint のアドレスです。画像の ``127.0.0.1:10000`` はシミュレータと同じ PC を指します。別の Linux PC で endpoint を動かす場合は、その PC の IP アドレスとポート ``10000`` を指定します。
 
-Unity Editor では、 **Play を押す前に Robotics > ROS Settings** で Protocol を **ROS2** にし、接続先 IP とポートを設定します。配布プレイヤーでは、 **Connect On Start** が無効で HUD が表示される場合に、HUD で接続先を入力して **Connect** を押せます。自動接続が始まっていて入力欄が無効な場合は、 :ref:`windows-ros-ip` を参照してください。
+Unity Editor では、 **Play を押す前に Robotics > ROS Settings** で Protocol を **ROS2** にし、接続先 IP とポートを設定します。配布プレイヤーでは、 **Connect On Start** が無効で HUD が表示される場合に、HUD で接続先を入力して **Connect** を押せます。自動接続が始まっていて入力欄が無効な場合は、 :ref:`ros-connection-troubleshooting` を参照してください。
 
 .. figure:: images/operation/ros-hud.webp
    :alt: 未接続の ROS2 HUD。左が IP アドレス欄、右がポート欄、その下に Connect ボタン

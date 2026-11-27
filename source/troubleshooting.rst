@@ -43,6 +43,8 @@
      - License Manager のモジュール一覧に、Core、Particles、Granular、Terrain、Tracks がそろっているか
      - ベンダーに、モジュール構成を確認します。
 
+.. _ros-connection-troubleshooting:
+
 ROS 接続と環境
 ----------------
 
