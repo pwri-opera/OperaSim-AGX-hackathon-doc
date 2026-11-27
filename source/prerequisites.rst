@@ -19,8 +19,6 @@
 
 ハッカソン当日は、シミュレータのセットアップと AGX ライセンス認証が済んだ会場の Windows PC を利用できます。参加者が持参するのは開発に使う Linux ノート PC です。自分で用意した Windows PC で事前検証する場合だけ、シミュレータのセットアップと AGX ライセンスの確認が必要です。
 
-また、持参要件の「Ubuntu 22.04 LTS 以上」と、ホストに ROS 2 Humble を直接インストールする手順の「Ubuntu 22.04」は別の条件です。会場向けの開発環境は、運営が指定する Docker イメージを使ってください。
-
 自分で接続する場合の 2 台構成
 -------------------------------
 
@@ -48,7 +46,7 @@ Windows 側のバージョン
 - **Unity**：2022.3.62f3（ ``ProjectSettings/ProjectVersion.txt`` ）。Unity Hub からインストールします。
 - **AGXUnity**：5.1.1+6f490ac5、Windows 向け、AGX Dynamics 2.38.0.1（ ``Assets/AGXUnity/package.json`` ）。 ``Assets/AGXUnity`` 以下に同梱されているため、別途ダウンロードする必要はありません。
 - **必要な AGX モジュール**：Core、Particles、Granular、Terrain、Tracks（ `OperaSim-AGX 本体の README「ソフトウェア要件」 <https://github.com/pwri-opera/OperaSim-AGX/blob/hackathon/README.md#ソフトウェア要件>`_ に基づきます）。利用できるモジュール、試用期間、再配布の条件はベンダーに確認してください。
-- **ビルド設定**：Standalone 向けのスクリプティングシンボルに ``ROS2`` が定義済みです。ビルドのターゲットは Windows x86_64、スクリプティングバックエンドは Mono です。AGXUnity と同梱パッケージは、勝手に更新したり差し替えたりしないでください。
+- **ビルド設定**：Standalone 向けのスクリプティングシンボルに ``ROS2`` が定義済みです。ビルドのターゲットは Windows x86_64、スクリプティングバックエンドは Mono です。AGXUnity と同梱パッケージは、更新したり差し替えたりせずにビルドしてください。
 
 Linux 側のバージョン
 ----------------------
@@ -56,7 +54,7 @@ Linux 側のバージョン
 - **OS**：Ubuntu 22.04 を使います。
 - **ROS 2**：Humble をホストに直接インストールします。
 - **開発ツール**：git、colcon、rosdep を使い、 ``$HOME/opera-ws`` にミドルウェアをビルドします。導入手順は :doc:`linux-middleware` を参照してください。
-- **Docker での動作テスト**：一連の動きを手軽に試したい場合は :doc:`sample-run` を参照してください。Docker、rocker、任意の NVIDIA Container Toolkit は、この方法を選ぶ場合だけ必要です。
+- **Docker での動作テスト**：一連の動きを手軽に試したい場合は :doc:`sample-run` を参照してください。
 
 ネットワーク要件
 ------------------

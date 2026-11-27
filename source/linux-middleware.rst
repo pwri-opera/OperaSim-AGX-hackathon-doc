@@ -51,7 +51,7 @@ Ubuntu 22.04 を用意し、 `ROS 2 Humble の Ubuntu 向けインストール�
    git clone -b hackathon https://github.com/pwri-opera/OperaSim-AGX.git "$HOME/OperaSim-AGX"
    cp "$HOME/OperaSim-AGX/docker-hackathon-sample/waypoints.csv" "$HOME/opera-ws/waypoints.csv"
 
-``rosdep`` が未初期化の場合だけ、 ``sudo rosdep init`` を実行します。その後、依存関係を解決してビルドします。
+``rosdep`` が未初期化の場合は、 ``sudo rosdep init`` を実行します。その後、依存関係を解決してビルドします。
 
 .. code-block:: bash
 
@@ -65,7 +65,7 @@ Ubuntu 22.04 を用意し、 `ROS 2 Humble の Ubuntu 向けインストール�
        ic120_unity com3_msgs ros_tcp_endpoint
    source "$HOME/opera-ws/install/setup.bash"
 
-``com3_msgs`` は、建機固有のメッセージ型を定義するパッケージです。 ``ros_tcp_endpoint`` と一緒にビルドし、ROS コマンドを使うすべてのターミナルでワークスペースの環境を読み込んでください。
+``com3_msgs`` は、共通制御信号のメッセージ型を定義するパッケージです。 ``ros_tcp_endpoint`` と一緒にビルドし、ROSを使うすべてのターミナルでワークスペースの環境を読み込んでください。
 
 endpoint と自律制御の起動
 --------------------------

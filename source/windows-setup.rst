@@ -6,24 +6,8 @@ Windows 側のセットアップ：バイナリ版とソース版
 
 Windows PC でシミュレータを動かす方法は、2 つあります。配布されたビルド済みプレイヤーを使う方法と、ソースから Unity プロジェクトをビルドする方法です。どちらを選んでもシミュレータの動作は同じですが、ROS の接続先 IP アドレスを変更できるかどうかに、大きな違いがあります。まず :ref:`windows-ros-ip` を読んでから、どちらの方法にするかを決めてください。
 
-- **ルート A（バイナリ）**：Unity Editor も Unity のライセンスも不要です。配布物を展開して実行するだけです。
-- **ルート B（ソース）**：Unity Editor 2022.3.62f3 と、AGX ライセンスのアクティベーションが必要です。自分用の接続設定で、プレイヤーをビルドできます。
-
-.. _windows-ros-ip:
-
-ROS 接続先 IP アドレスを変更できるか（重要）
-----------------------------------------------
-
-シミュレータの ROS 接続設定は、 ``Assets/Resources/ROSConnectionPrefab.prefab`` に保存されています。既定値は ``127.0.0.1:10000`` で、 ``ConnectOnStart`` と ``ShowHUD`` は、どちらも有効です。
-
-注意が必要なのは、 **配布バイナリが自動接続モードでビルドされている場合、実行中の HUD から接続先 IP アドレスを変更できない** ことです。接続が始まった後（ ``HasConnectionThread`` が true の間）は、IP アドレスとポートの入力欄が無効になります。レジストリ、 ``SettingData.json`` 、PlayerPrefs を書き換えても、接続先は変わりません（ ``SettingData.RosIP`` は保存されるだけで、接続処理では参照されません）。
-
-そのため、配布バイナリを使う場合は、次のどちらかに当てはまるかを運営に確認してください。
-
-- ビルド時に **Connect On Start が無効、Show HUD が有効** の設定になっている（起動するたびに、HUD で IP アドレスとポートを入力して Connect できます）。
-- 接続先の IP アドレスが、会場の Linux 側の IP アドレスに **正しく埋め込まれている** 。
-
-どちらにも当てはまらない場合は、後述のソースビルドで自分用のプレイヤーを作るのが確実です。
+- **ルート A（バイナリ）**：Unity Editorは不要です。配布物を展開するだけで実行できます（AGX ライセンスのアクティベーションが必要です）。
+- **ルート B（ソース）**：Unity Editor 2022.3.62f3 と、AGX ライセンスのアクティベーションが必要です。
 
 ルート A：配布バイナリを使う
 ------------------------------
@@ -71,38 +55,11 @@ DLL が不足して起動できない場合は、 :doc:`troubleshooting` を参�
    ハッカソン運営から別の URL やブランチを指定された場合は、そちらを使ってください。
 2. Unity Hub をインストールします（公式サイト： `https://unity.com/download <https://unity.com/download>`_ ）。続いて、Unity **2022.3.62f3** をインストールします（ ``ProjectVersion.txt`` で指定されているバージョンです）。Unity Hub の一覧に表示されない場合は、 `Unity Editor Archive <https://unity.com/releases/editor/archive>`_ から 2022.3.62f3 を入手してください。
 3. Unity Hub で「Add」→「Add project from disk」を選び、クローンしたフォルダを追加して、2022.3.62f3 で開きます。初回は、パッケージの解決とインポートに時間がかかります。
-4. Unity Editor を使うには、Unity のライセンスが必要です。どのプランや契約形態のライセンスを使えるかは、Unity の契約条件に従います。このマニュアルでは、特定のプランが使えるとは案内しません。
+4. Unity Editor を使うには、Unity のライセンスが必要です。どのプランや契約形態のライセンスを使えるかは、Unity の契約条件に従います。
 5. ``Packages/manifest.json`` にある Git 依存パッケージ（ ``com.unity.robotics.ros-tcp-connector`` と ``com.unity.robotics.urdf-importer`` ）は、自動的に解決されます。バージョンは ``Packages/packages-lock.json`` に固定されているので、更新せずにそのまま使ってください。
-6. プロジェクトを開いたら、Project ウィンドウから ``Assets/Scenes/GameScene.unity`` を開きます。 ``EditorBuildSettings`` で有効なのはこのシーンだけです。 `OperaSim-AGX 本体の README「実行方法」 <https://github.com/pwri-opera/OperaSim-AGX/blob/hackathon/README.md#実行方法>`_ にある ``MainScene.unity`` は、この手順では使いません。
+6. プロジェクトを開いたら、Project ウィンドウから ``Assets/Scenes/GameScene.unity`` を開きます。 
 
 AGX ライセンスのアクティベーション（エディタ）
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 この PC に有効な AGX ライセンスがあるかを :ref:`agx-editor-activation` の手順で確認します。有効なライセンスがなければ、同じ手順でアクティベーションしてください。
-
-ROS 接続先の設定
-~~~~~~~~~~~~~~~~~
-
-1. Play モードに入る前に、メニューの **Robotics > ROS Settings** を開きます。
-2. Protocol を **ROS2** に、IP アドレスを Linux 側 PC の IP アドレスに、ポートを ``10000`` に設定します。この Protocol の設定は、ビルド時とエディタ上でのものです。実行中のプレイヤーの HUD からは変更できません。
-3. **Play モードを抜けた状態で** 、シーンとプレハブの変更を保存します（Ctrl+S）。Play 中に設定を変えても、保存されません。
-
-配布用や再利用用のビルドを作る場合は、さらに ``ROSConnectionPrefab`` の ``Connect On Start`` を無効にし、 ``Show HUD`` は有効のままにします。こうしておくと、起動するたびに HUD で接続先を入力して Connect できます。 ``ROS2`` のスクリプティングシンボルの定義は、変更せずに残してください。
-
-ビルド
-~~~~~~
-
-1. **File > Build Settings** を開きます。
-2. Platform が Windows になっていることと、シーン一覧で ``GameScene`` にチェックが入っていることを確認します。
-3. Player Settings で Company Name と Product Name を確認します（既定値は ``VMC Motion Technologies`` と ``PWRI_KenkiSimulator`` です）。この値によって、Windows の ``%USERPROFILE%\AppData\LocalLow`` 以下にある保存先のパスが決まります。
-4. **Build** を押して、出力先を選びます。ターゲットは Windows x86_64、スクリプティングバックエンドは Mono です。IL2CPP への切り替えや、AGXUnity の更新は行わないでください。
-5. ビルドしたプレイヤーは、ルート A と同様に、フォルダごと配置します。ライセンスファイルを exe があるフォルダの下に置いてから、起動してください。
-
-ソースビルドが必要になる典型的なケース
-----------------------------------------
-
-- 配布バイナリの接続先が、会場の IP アドレスと合っていない
-- 自動接続のため HUD の IP アドレス入力欄が無効になっていて、変更できない
-- シミュレータ側のコードを自分で改造したい
-
-このような場合は、ルート B で ``Connect On Start`` を無効にしたプレイヤーをビルドするか、Unity Editor の Play で直接使ってください（ :doc:`simulator-operation` を参照）。

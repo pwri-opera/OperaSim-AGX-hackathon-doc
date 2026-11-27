@@ -19,7 +19,7 @@
    - **Total Score**：スコア表示のオン・オフを切り替えます。
 
 4. 配置を変えたいときは、Dump truck Settings と Camera Settings で、建機とカメラを配置します。最初のサンプル実行では、初期配置のままで問題ありません。
-5. **Sim Speed** と **Total Score** は、開始前に決めます。 **Sim Speed** は、まず **x1.0** にするのが安全です。このメニューは **Start Simulation を押すと消える** ため、Sim Speed、Total Score、Camera Selection の選択は、すべて開始前に済ませてください。開始後に Sim Speed を変えることはできません。変えたいときは、シミュレーションを停止してリセットし、次の実行で選び直します。
+5. **Sim Speed** と **Total Score** は、開始前に決めます。 **Sim Speed** は、基本的には **x1.0** で使用してください。このメニューは **Start Simulation を押すと消える** ため、Sim Speed、Total Score、Camera Selection の選択は、すべて開始前に済ませてください。
 6. 使うカメラも、 **Start Simulation の前** に **Camera Selection** で選んでおきます。実行中は、このメニューは使えません。 **C** キーで、カメラを順番に切り替えられます。
 7. **Start Simulation** を押すと、シミュレーションが始まります。内部では ``GlobalVariables.changeActionMode(3)`` が呼ばれ、AGX の物理ステップが有効になります。Unity のログに ``Physics Start!`` が出ていることを確認してください。出ていなければ、物理シミュレーションは始まっていません。
 
@@ -57,7 +57,7 @@ HUD 左端の矢印で接続状態を確認できます。手動接続前は灰�
 カメラ操作
 ------------
 
-配置モード（建機やカメラを置く画面）では、マウスで視点を動かせます。ただし、条件があります。ソースコード上、視点の移動が有効になるのは、 **Main Camera（メインカメラ）モード** （ ``GlobalVariables.SetMoveType == 3`` ）が選ばれていて、かつカメラやオブジェクトが選択されていないときだけです。建機やカメラを選択している間は、視点の移動ではなく、オブジェクトの操作になります。
+配置モード（建機やカメラを置く画面）では、マウスで視点を動かせます。
 
 .. figure:: images/operation/camera-selection.webp
    :alt: Camera Selection のカメラ一覧と、選択を確定する Done ボタン
@@ -88,13 +88,13 @@ HUD 左端の矢印で接続状態を確認できます。手動接続前は灰�
 
    画面右下の **Save**、 **Load**、 **Reset**。操作前に下の注意事項を確認してください。
 
-- **Save**：現在の地形、建機、カメラ、残り時間、スコアを保存します。保存先は ``Assets/SaveData/setting`` と ``Assets/SaveData/simulation`` の 2 か所で、どちらも **同名のファイルを上書きします** 。プレイヤーの場合、この相対パスは、実行ファイルのカレントディレクトリが基準になります。
+- **Save**：現在の地形、建機、カメラ、残り時間、スコアを保存します。保存先は ``Assets/SaveData/setting`` と ``Assets/SaveData/simulation`` の 2 か所で、どちらも **同名のファイルを上書きします** 。
 - **Load**：保存した状態を復元します。
 - **Reset**：初期状態に戻します。 **ROS 側のタスクの状態はリセットされません** 。新しく実行を始めるときは、ミドルウェア側も起動し直してください。
 
 .. warning::
 
-   セーブ、ロード、リセットは、状態を上書きします。実行する前に、 ``Assets/SaveData`` 以下（プレイヤーの場合は、対応する出力先）をバックアップしてください。Save は残り時間を記録しますが、物理シミュレーションを一時停止する機能ではありません。
+   セーブ、ロード、リセットは、状態を上書きします。状態を取っておきたい場合は、実行する前に、 ``Assets/SaveData`` 以下をバックアップしてください。
 
 .. _simulator-safe-stop:
 
@@ -105,15 +105,9 @@ HUD 左端の矢印で接続状態を確認できます。手動接続前は灰�
 2. Unity Editor の **Play** を止めるか、ビルド済みプレイヤーを閉じます。
 3. endpoint を起動したターミナルで ``Ctrl+C`` を押します。Docker コンテナも止める場合は、Linux ホスト側で ``docker stop opera-hackathon-sample`` を実行します。
 
-ログの場所
-------------
-
-- Unity Editor：Console ウィンドウ、または ``%LOCALAPPDATA%\Unity\Editor\Editor.log``
-- ビルド済みプレイヤー（Windows）： ``%USERPROFILE%\AppData\LocalLow\VMC Motion Technologies\PWRI_KenkiSimulator\Player.log`` （Company Name と Product Name が既定値の場合）
-
 繰り返し実行するときのコツ
 ----------------------------
 
-- 毎回同じ初期状態から始めたいときは、シーンを開き直すか、Load や Reset を使います。地形や配置が変わったまま次の実行を始めると、結果を比べられません。ただし、Reset は ROS 側のタスクの状態をリセットしないので、ミドルウェア側は起動し直してください。Sim Speed や Total Score を変えたいときも、停止とリセットをしてから、次の実行で選び直します。
+- 毎回同じ初期状態から始めたいときは、シーンを開き直すか、Load や Reset を使います。地形や配置が変わったまま次の実行を始めると、結果を比べられません。なお、Reset は シミュレータに対する操作のみをリセットするので、ROSミドルウェア側は別途起動し直してください。Sim Speed や Total Score を変えたいときも、停止とリセットをしてから、次の実行で選び直します。
 - 倍速を上げると、負荷が高くなります。まず x1.0 で確認し、動作が重いときは、Windows 側の要因（CPU、AGX の物理演算、Unity の描画負荷）を切り分けてください。Linux 側の ``start-nvidia.sh`` は、ROS の GUI の描画に関係するもので、Unity シミュレータの軽さには影響しません（ :doc:`linux-middleware` を参照してください）。
 - ROS 側のトピックが流れているかどうかは、Linux 側で ``ros2 topic list`` や ``ros2 topic hz /zx200/joint_states`` などを使って確認します。詳しくは :doc:`linux-middleware` と :doc:`development` を参照してください。
